@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the current user has the 'admin' role
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Rules for the 'users' collection
+    match /users/{userId} {
+      
+      // READ: Users can read their own profile. Admins can read all profiles.
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      
+      // CREATE: Authenticated users can create their own profile.
+      // Must set their role to 'user' and uid must match request.auth.uid.
+      allow create: if isAuthenticated() && 
+                    request.auth.uid == userId && 
+                    request.resource.data.uid == request.auth.uid &&
+                    request.resource.data.role == 'user';
+      
+      // UPDATE: Users can update their own profile fields based on an allowlist.
+      // They CANNOT modify 'role', 'uid', 'email', 'created_at', or any other unlisted fields.
+      // Admins can update any profile completely.
+      allow update: if isAuthenticated() && (
+        (request.auth.uid == userId && 
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'name', 'province', 'city', 'district', 'village', 
+           'landAddress', 'location', 'landSize', 'landUnit', 
+           'avatarKey', 'updated_at'
+         ])) || 
+        isAdmin()
+      );
+      
+      // DELETE: Only admins can delete user profiles. Regular users cannot delete their own profile directly.
+      allow delete: if isAdmin();
+      
+      // Rules for the 'diagnosis_history' subcollection under a specific user
+      match /diagnosis_history/{historyId} {
+        
+        // READ: Users can read their own diagnosis history. Admins can read everyone's history.
+        allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+        
+        // CREATE: Users can save their own diagnosis history.
+        allow create: if isAuthenticated() && request.auth.uid == userId;
+        
+        // DELETE: Users can delete their own diagnosis history documents. Admins can delete any history.
+        allow delete: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      }
+    }
+
+    // Rules for the 'diseases' collection (Knowledge Base)
+    match /diseases/{diseaseId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin() && request.resource.data.id == diseaseId;
+      allow delete: if isAdmin();
+    }
+
+    // Rules for the 'symptoms' collection (Knowledge Base)
+    match /symptoms/{symptomId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin() && request.resource.data.id == symptomId;
+      allow delete: if isAdmin();
+    }
+
+    // Rules for the 'rules' collection (Knowledge Base)
+    match /rules/{ruleId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin() && 
+                            ruleId == request.resource.data.diseaseId + '_' + request.resource.data.symptomId;
+      allow delete: if isAdmin();
+    }
+  }
+}

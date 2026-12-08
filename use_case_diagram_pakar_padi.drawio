@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" modified="2026-08-13T19:57:00.000Z" agent="Antigravity AI" version="21.0.0" type="device">
+  <diagram id="use_case_pakar_padi" name="Use Case Diagram App Pakar Padi">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System Boundary Box -->
+        <mxCell id="boundary" value="Sistem Pakar Diagnosa Penyakit Padi (Certainty Factor)" style="shape=rect;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=16;fillColor=#f8f9fa;strokeColor=#0D631B;strokeWidth=2;dashed=0;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="630" height="740" as="geometry" />
+        </mxCell>
+
+        <!-- ACTOR 1: PETANI / USER -->
+        <mxCell id="actor_user" value="Petani / User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#0D631B;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="340" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ACTOR 2: ADMIN / PAKAR -->
+        <mxCell id="actor_admin" value="Admin / Pakar" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F5E9;strokeColor=#0D631B;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="340" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES: AUTH & PROFILE -->
+        <mxCell id="uc_register" value="Registrasi Akun" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="90" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_login" value="Login System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="90" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_profile" value="Mengelola Profil &amp; Lahan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="170" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES: USER DIAGNOSA -->
+        <mxCell id="uc_manual_diag" value="Melakukan Diagnosa Manual (Certainty Factor)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="270" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_chatbot_diag" value="Konsultasi via Chatbot Rule-Based" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="365" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_result" value="Melihat Hasil Diagnosa &amp; Solusi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="315" width="170" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_history" value="Melihat Riwayat Diagnosa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="460" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES: ADMIN MANAGEMENT -->
+        <mxCell id="uc_admin_dashboard" value="Melihat Dashboard &amp; Ringkasan Data" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="170" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_crud_disease" value="Kelola Data Penyakit (CRUD)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="270" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_crud_symptom" value="Kelola Data Gejala (CRUD)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="370" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_crud_rule" value="Kelola Basis Aturan &amp; CF Pakar (CRUD)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="470" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_crud_user" value="Kelola Data Pengguna (Role User/Admin)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0D631B;strokeWidth=1.5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="570" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS - USER -->
+        <mxCell id="edge_user_reg" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_login" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_profile" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_manual" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_manual_diag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_bot" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_chatbot_diag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_history" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_user" target="uc_history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- INCLUDES for Result -->
+        <mxCell id="edge_inc_manual" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="uc_manual_diag" target="uc_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_inc_bot" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=11;" edge="1" parent="1" source="uc_chatbot_diag" target="uc_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS - ADMIN -->
+        <mxCell id="edge_admin_login" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_dash" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_admin_dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_disease" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_crud_disease">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_symptom" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_crud_symptom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_rule" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_crud_rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_admin_user" style="endArrow=none;html=1;fontSize=12;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="uc_crud_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

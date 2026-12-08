@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "114568246076",
+    "project_id": "sistem-pakar-padi-development",
+    "storage_bucket": "sistem-pakar-padi-development.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:114568246076:android:18393dc3978f0a16366439",
+        "android_client_info": {
+          "package_name": "com.example.app_pakar_padi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEa3yZ95q9kJ6PnI1hOgdb2AcTDTLVRy4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

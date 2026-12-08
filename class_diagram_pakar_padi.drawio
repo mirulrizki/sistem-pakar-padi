@@ -1,0 +1,286 @@
+<mxfile host="app.diagrams.net" modified="2026-08-13T20:13:00.000Z" agent="Antigravity AI" version="21.0.0" type="device">
+  <diagram id="class_diagram_pakar_padi" name="Class Diagram Pakar Padi">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE -->
+        <mxCell id="title" value="CLASS DIAGRAM — SISTEM PAKAR DIAGNOSA PENYAKIT PADI (CERTAINTY FACTOR)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontStyle=1;fontSize=18;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="850" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLASSES ==================== -->
+
+        <!-- 1. USER -->
+        <mxCell id="class_user" value="User" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="180" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="user_attrs" value="+String idUser&#10;+String namaLengkap&#10;+String email&#10;+String password&#10;+String role&#10;+String alamatLahan" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_user">
+          <mxGeometry y="30" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="user_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_user">
+          <mxGeometry y="140" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="user_methods" value="+login()&#10;+register()&#10;+updateProfil()&#10;+logout()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_user">
+          <mxGeometry y="148" width="180" height="82" as="geometry" />
+        </mxCell>
+
+
+        <!-- 2. DIAGNOSA -->
+        <mxCell id="class_diagnosa" value="Diagnosa" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="270" y="100" width="180" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_attrs" value="+String idDiagnosa&#10;+String idUser&#10;+DateTime tanggal&#10;+String metode" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_diagnosa">
+          <mxGeometry y="30" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_diagnosa">
+          <mxGeometry y="120" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_methods" value="+mulaiDiagnosa()&#10;+pilihGejala()&#10;+prosesDiagnosa()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_diagnosa">
+          <mxGeometry y="128" width="180" height="82" as="geometry" />
+        </mxCell>
+
+
+        <!-- 3. CHATBOT -->
+        <mxCell id="class_chatbot" value="Chatbot" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="270" y="380" width="180" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="bot_attrs" value="+String idChat&#10;+List pesan&#10;+Map gejalaTerdeteksi" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_chatbot">
+          <mxGeometry y="30" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="bot_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_chatbot">
+          <mxGeometry y="110" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="bot_methods" value="+kirimPesan()&#10;+cocokkanKataKunci()&#10;+konfirmasiGejala()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_chatbot">
+          <mxGeometry y="118" width="180" height="92" as="geometry" />
+        </mxCell>
+
+
+        <!-- 4. GEJALA -->
+        <mxCell id="class_gejala" value="Gejala" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="520" y="80" width="180" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="gejala_attrs" value="+String idGejala&#10;+String namaGejala&#10;+String deskripsi&#10;+double nilaiUser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_gejala">
+          <mxGeometry y="30" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gejala_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_gejala">
+          <mxGeometry y="120" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="gejala_methods" value="+pilihGejala()&#10;+setKeyakinan()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_gejala">
+          <mxGeometry y="128" width="180" height="62" as="geometry" />
+        </mxCell>
+
+
+        <!-- 5. ATURAN -->
+        <mxCell id="class_aturan" value="Aturan" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="180" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="aturan_attrs" value="+String idAturan&#10;+String idPenyakit&#10;+String idGejala&#10;+double cfPakar" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_aturan">
+          <mxGeometry y="30" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aturan_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_aturan">
+          <mxGeometry y="120" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="aturan_methods" value="+getAturan()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_aturan">
+          <mxGeometry y="128" width="180" height="42" as="geometry" />
+        </mxCell>
+
+
+        <!-- 6. CF (CERTAINTY FACTOR ENGINE) -->
+        <mxCell id="class_cf" value="CF" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="760" y="210" width="180" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cf_attrs" value="+double cfPakar&#10;+double cfUser&#10;+double cfGejala&#10;+double cfCombine&#10;+double persentase" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_cf">
+          <mxGeometry y="30" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cf_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_cf">
+          <mxGeometry y="130" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cf_methods" value="+hitungGejala()&#10;+combineCF()&#10;+hitungPersentase()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_cf">
+          <mxGeometry y="138" width="180" height="72" as="geometry" />
+        </mxCell>
+
+
+        <!-- 7. HASIL DIAGNOSA -->
+        <mxCell id="class_hasil" value="HasilDiagnosa" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="100" width="190" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="hasil_attrs" value="+String idHasil&#10;+String idDiagnosa&#10;+String idPenyakit&#10;+String namaPenyakit&#10;+double persentase&#10;+List gejalaTerdeteksi&#10;+List solusi" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_hasil">
+          <mxGeometry y="30" width="190" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="hasil_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_hasil">
+          <mxGeometry y="160" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="hasil_methods" value="+tampilHasil()&#10;+simpanRiwayat()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_hasil">
+          <mxGeometry y="168" width="190" height="62" as="geometry" />
+        </mxCell>
+
+
+        <!-- 8. PENYAKIT -->
+        <mxCell id="class_penyakit" value="Penyakit" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="80" width="190" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="penyakit_attrs" value="+String idPenyakit&#10;+String namaPenyakit&#10;+String namaLokal&#10;+String deskripsi&#10;+List pencegahan&#10;+List penanganan" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_penyakit">
+          <mxGeometry y="30" width="190" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="penyakit_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_penyakit">
+          <mxGeometry y="160" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="penyakit_methods" value="+getDetailPenyakit()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_penyakit">
+          <mxGeometry y="168" width="190" height="62" as="geometry" />
+        </mxCell>
+
+
+        <!-- 9. RIWAYAT DIAGNOSA -->
+        <mxCell id="class_riwayat" value="RiwayatDiagnosa" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;stackLineWidth=1;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="380" width="190" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="riwayat_attrs" value="+String idRiwayat&#10;+String idUser&#10;+String idHasil&#10;+String metode&#10;+DateTime tanggal" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_riwayat">
+          <mxGeometry y="30" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="riwayat_divider" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#3F51B5;" vertex="1" parent="class_riwayat">
+          <mxGeometry y="140" width="190" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="riwayat_methods" value="+tampilRiwayat()&#10;+hapusRiwayat()" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="class_riwayat">
+          <mxGeometry y="148" width="190" height="52" as="geometry" />
+        </mxCell>
+
+
+        <!-- ==================== RELATIONSHIPS & CONNECTORS ==================== -->
+
+        <!-- 1. User -> Diagnosa (melakukan 1 to m) -->
+        <mxCell id="edge_user_diagnosa" value="melakukan" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_user" target="class_diagnosa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_user_diag_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="225" y="225" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_user_diag_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="245" y="195" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Diagnosa -> Gejala (memilih 1 to m) -->
+        <mxCell id="edge_diagnosa_gejala" value="memilih" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_diagnosa" target="class_gejala">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_diag_gej_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="455" y="155" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_diag_gej_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="495" y="145" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Diagnosa -> Chatbot (konsultasi 1 to 0..1) -->
+        <mxCell id="edge_diagnosa_chatbot" value="konsultasi" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_diagnosa" target="class_chatbot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_diag_bot_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="315" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_diag_bot_tgt" value="0..1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="355" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Chatbot -> Gejala (mendeteksi 1 to m) -->
+        <mxCell id="edge_chatbot_gejala" value="mendeteksi" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_chatbot" target="class_gejala">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_bot_gej_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="455" y="455" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_bot_gej_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="505" y="245" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Gejala -> Aturan (digunakan dalam 1 to m) -->
+        <mxCell id="edge_gejala_aturan" value="digunakan dalam" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_gejala" target="class_aturan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_gej_at_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="615" y="275" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_gej_at_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="615" y="315" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Aturan -> CF (diproses m to 1) -->
+        <mxCell id="edge_aturan_cf" value="diproses" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_aturan" target="class_cf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_at_cf_src" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="705" y="395" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_at_cf_tgt" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="735" y="335" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 7. CF -> HasilDiagnosa (menghasilkan 1 to 1) -->
+        <mxCell id="edge_cf_hasil" value="menghasilkan" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_cf" target="class_hasil">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_cf_hasil_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="945" y="265" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_cf_hasil_tgt" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="975" y="205" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 8. HasilDiagnosa -> Penyakit (penentuan m to 1) -->
+        <mxCell id="edge_hasil_penyakit" value="penentuan" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_hasil" target="class_penyakit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_hasil_peny_src" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="185" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_hasil_peny_tgt" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="165" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 9. Penyakit -> Aturan (memiliki 1 to m) -->
+        <mxCell id="edge_penyakit_aturan" value="memiliki" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_penyakit" target="class_aturan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1365" y="475" />
+              <mxPoint x="700" y="475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_peny_at_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1365" y="315" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_peny_at_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="705" y="455" width="20" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 10. HasilDiagnosa -> RiwayatDiagnosa (disimpan sebagai 1 to 0..1) -->
+        <mxCell id="edge_hasil_riwayat" value="disimpan sebagai" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_hasil" target="class_riwayat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_hasil_riw_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="335" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_hasil_riw_tgt" value="0..1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="415" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 11. User -> RiwayatDiagnosa (memiliki 1 to m) -->
+        <mxCell id="edge_user_riwayat" value="memiliki" style="endArrow=open;endSize=8;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class_user" target="class_riwayat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="630" />
+              <mxPoint x="1365" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_usr_riw_src" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="135" y="435" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_usr_riw_tgt" value="m" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1365" y="585" width="20" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "sistem-pakar-padi-development",
+          "appId": "1:114568246076:android:18393dc3978f0a16366439",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "sistem-pakar-padi-development",
+          "configurations": {
+            "android": "1:114568246076:android:18393dc3978f0a16366439"
+          }
+        }
+      }
+    }
+  }
+}
